@@ -193,6 +193,8 @@ public static class AtkHelper
 
     private static unsafe void FreeAsset(AtkUldAsset* asset)
     {
+        // Give the icon texture back to the game before freeing the asset.
+        asset->AtkTexture.ReleaseTexture();
         IMemorySpace.Free(asset, (ulong)sizeof(AtkUldAsset));
     }
 
